@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface NavItem {
   name: string;
@@ -20,7 +19,6 @@ const navItems: NavItem[] = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const isActive = (href: string): boolean => {
     return pathname === href || pathname.startsWith(href + '/');
@@ -34,6 +32,7 @@ export default function Navbar() {
     <nav className="bg-white shadow-lg">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
+
           <div className="flex items-center">
             <button 
               onClick={() => handleNavigation('/')}
@@ -58,6 +57,7 @@ export default function Navbar() {
               </button>
             ))}
           </div>
+
         </div>
       </div>
     </nav>
